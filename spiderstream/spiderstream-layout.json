@@ -1,7 +1,7 @@
 {
   "format": "spiderstream-wire-layout",
   "formatVersion": 1,
-  "generatedFrom": "schema:5b3f1387747b008c9eef9735c485279a44fe20e53be376678e9aefb236608d6a",
+  "generatedFrom": "schema:12b59dbd2f1124ee988df998d4b59b0377ee3296c907663d2948d41ace0e73b6",
   "byteOrder": "little",
   "packing": "none: every struct is byte-packed, no alignment padding",
   "primitives": {
@@ -1216,15 +1216,6 @@
         "FutureExact": 3,
         "NormalApprox": 4,
         "NormalExact": 5
-      }
-    },
-    "PricingSource_V7": {
-      "underlying": "u8",
-      "flags": false,
-      "values": {
-        "None": 0,
-        "Native": 1,
-        "SyntheticExpiry": 2
       }
     },
     "PrimaryExchange": {
@@ -5221,10 +5212,10 @@
     {
       "name": "MarketFeedStatus",
       "messageType": 5710,
-      "schemaHash": "21a67070793f7e8e",
-      "pkeySize": 33,
+      "schemaHash": "15ae451d4ae9f426",
+      "pkeySize": 81,
       "bodySize": 77,
-      "fixedSize": 138,
+      "fixedSize": 186,
       "isVariableLength": false,
       "fields": [
         {
@@ -5252,16 +5243,16 @@
           "fieldId": 12,
           "section": "pkey",
           "offset": 45,
-          "size": 16,
+          "size": 64,
           "type": "string",
-          "length": 16,
+          "length": 64,
           "description": "publishing gateway: its -stripe (e.g. H1, M3M4), or opra:\u003Cchannels\u003E for a dynamic gateway"
         },
         {
           "name": "operationState",
           "fieldId": 102,
           "section": "body",
-          "offset": 61,
+          "offset": 109,
           "size": 1,
           "type": "enum",
           "enum": "MarketFeedOperationalState",
@@ -5271,7 +5262,7 @@
           "name": "dataState",
           "fieldId": 103,
           "section": "body",
-          "offset": 62,
+          "offset": 110,
           "size": 1,
           "type": "enum",
           "enum": "MarketFeedSequenceState",
@@ -5281,7 +5272,7 @@
           "name": "operationStateDttm",
           "fieldId": 104,
           "section": "body",
-          "offset": 63,
+          "offset": 111,
           "size": 8,
           "type": "i64",
           "semantics": "dotnetTicks",
@@ -5291,7 +5282,7 @@
           "name": "dataStateDttm",
           "fieldId": 105,
           "section": "body",
-          "offset": 71,
+          "offset": 119,
           "size": 8,
           "type": "i64",
           "semantics": "dotnetTicks",
@@ -5301,7 +5292,7 @@
           "name": "lastOperationState",
           "fieldId": 106,
           "section": "body",
-          "offset": 79,
+          "offset": 127,
           "size": 1,
           "type": "enum",
           "enum": "MarketFeedOperationalState",
@@ -5311,7 +5302,7 @@
           "name": "lastDataState",
           "fieldId": 107,
           "section": "body",
-          "offset": 80,
+          "offset": 128,
           "size": 1,
           "type": "enum",
           "enum": "MarketFeedSequenceState",
@@ -5321,7 +5312,7 @@
           "name": "timestamp",
           "fieldId": 108,
           "section": "body",
-          "offset": 81,
+          "offset": 129,
           "size": 8,
           "type": "i64",
           "semantics": "dotnetTicks",
@@ -5331,7 +5322,7 @@
           "name": "isHeartbeat",
           "fieldId": 109,
           "section": "body",
-          "offset": 89,
+          "offset": 137,
           "size": 1,
           "type": "enum",
           "enum": "YesNo",
@@ -5341,7 +5332,7 @@
           "name": "stripes",
           "fieldId": 110,
           "section": "body",
-          "offset": 90,
+          "offset": 138,
           "size": 48,
           "type": "string",
           "length": 48,
@@ -5349,7 +5340,7 @@
         }
       ],
       "variable": [],
-      "layoutHash": "ee67bebab6f97162"
+      "layoutHash": "35054edaf5868ea3"
     },
     {
       "name": "NetPulse",
@@ -9001,10 +8992,10 @@
     {
       "name": "RootDefinition",
       "messageType": 4365,
-      "schemaHash": "1b9dc82967d13be1",
+      "schemaHash": "6ec312e1fe02555a",
       "pkeySize": 15,
-      "bodySize": 330,
-      "fixedSize": 373,
+      "bodySize": 325,
+      "fixedSize": 368,
       "isVariableLength": true,
       "fields": [
         {
@@ -9415,16 +9406,16 @@
           "fieldId": 227,
           "section": "body",
           "offset": 242,
-          "size": 6,
+          "size": 12,
           "type": "string",
-          "length": 6,
+          "length": 12,
           "description": "Bloomberg root"
         },
         {
           "name": "bbgYrCode",
           "fieldId": 229,
           "section": "body",
-          "offset": 248,
+          "offset": 254,
           "size": 1,
           "type": "enum",
           "enum": "BbgYrCode",
@@ -9434,7 +9425,7 @@
           "name": "bbgGroup",
           "fieldId": 228,
           "section": "body",
-          "offset": 249,
+          "offset": 255,
           "size": 1,
           "type": "enum",
           "enum": "YellowKey",
@@ -9444,7 +9435,7 @@
           "name": "regionalCompositeRoot",
           "fieldId": 251,
           "section": "body",
-          "offset": 250,
+          "offset": 256,
           "size": 15,
           "type": "TickerKey",
           "description": "regional composite ticker - set on European contributor products only"
@@ -9453,7 +9444,7 @@
           "name": "isHftTaxLiable",
           "fieldId": 254,
           "section": "body",
-          "offset": 265,
+          "offset": 271,
           "size": 1,
           "type": "enum",
           "enum": "YesNo",
@@ -9463,7 +9454,7 @@
           "name": "hftTaxTriggerTime",
           "fieldId": 257,
           "section": "body",
-          "offset": 266,
+          "offset": 272,
           "size": 8,
           "type": "f64",
           "description": "value in seconds that any order activity (new, cancel, update) needs witheld for to prevent triggering hft (default .5 seconds per Italian tax)"
@@ -9472,7 +9463,7 @@
           "name": "description",
           "fieldId": 260,
           "section": "body",
-          "offset": 274,
+          "offset": 280,
           "size": 80,
           "type": "string",
           "length": 80,
@@ -9482,40 +9473,11 @@
           "name": "timestamp",
           "fieldId": 232,
           "section": "body",
-          "offset": 354,
+          "offset": 360,
           "size": 8,
           "type": "i64",
           "semantics": "dotnetTicks",
           "description": "SR system timestamp of the most recent record update"
-        },
-        {
-          "name": "pricingSource_V7",
-          "fieldId": 5000,
-          "section": "body",
-          "offset": 362,
-          "size": 1,
-          "type": "enum",
-          "enum": "PricingSource_V7",
-          "description": "only v7: enum values do not match with v8: V7[None=0,Native=1,SyntheticExpiry=2], V8[Does Not Exist]"
-        },
-        {
-          "name": "underliersPerCn_V7",
-          "fieldId": 5001,
-          "section": "body",
-          "offset": 363,
-          "size": 4,
-          "type": "i32",
-          "description": "only V7: Field name [underliersPerCn] matched but type did not: double != int"
-        },
-        {
-          "name": "ricCode_V7",
-          "fieldId": 5002,
-          "section": "body",
-          "offset": 367,
-          "size": 6,
-          "type": "string",
-          "length": 6,
-          "description": "only V7"
         }
       ],
       "variable": [
@@ -9567,34 +9529,9 @@
               "description": "note: _root basket = sum(undPerCn * ticker) / 100"
             }
           ]
-        },
-        {
-          "kind": "repeater",
-          "name": "Underlying_V7",
-          "fieldId": 5003,
-          "countPrefix": "u16",
-          "itemSize": 19,
-          "fields": [
-            {
-              "name": "ticker_V7",
-              "fieldId": 5004,
-              "offset": 0,
-              "size": 15,
-              "type": "TickerKey",
-              "description": "only V7"
-            },
-            {
-              "name": "spc_V7",
-              "fieldId": 5005,
-              "offset": 15,
-              "size": 4,
-              "type": "f32",
-              "description": "only V7"
-            }
-          ]
         }
       ],
-      "layoutHash": "1f5ef5dd20c01f12",
+      "layoutHash": "8bd3f51120097983",
       "description": "RootDefinition records are sourced from the listing exchange for future options and from OCC for US equity options.  Records are updated as SpiderRock receives changes."
     },
     {
@@ -10213,10 +10150,10 @@
     {
       "name": "SpdrAuctionState",
       "messageType": 2525,
-      "schemaHash": "35e76f6b5ed1b9e2",
+      "schemaHash": "43c81371d5959cf7",
       "pkeySize": 45,
-      "bodySize": 179,
-      "fixedSize": 252,
+      "bodySize": 199,
+      "fixedSize": 272,
       "isVariableLength": true,
       "fields": [
         {
@@ -10283,16 +10220,16 @@
           "fieldId": 106,
           "section": "body",
           "offset": 101,
-          "size": 4,
+          "size": 8,
           "type": "string",
-          "length": 4,
+          "length": 8,
           "description": "exchange\u0027s own name for the auction program (eg COA, CUBE)"
         },
         {
           "name": "isTestAuction",
           "fieldId": 109,
           "section": "body",
-          "offset": 105,
+          "offset": 109,
           "size": 1,
           "type": "enum",
           "enum": "YesNo",
@@ -10302,7 +10239,7 @@
           "name": "auctionEvent",
           "fieldId": 212,
           "section": "body",
-          "offset": 106,
+          "offset": 110,
           "size": 1,
           "type": "enum",
           "enum": "AuctionEvent",
@@ -10312,7 +10249,7 @@
           "name": "auctionShape",
           "fieldId": 115,
           "section": "body",
-          "offset": 107,
+          "offset": 111,
           "size": 1,
           "type": "enum",
           "enum": "NoticeShape",
@@ -10322,7 +10259,7 @@
           "name": "auctionType",
           "fieldId": 118,
           "section": "body",
-          "offset": 108,
+          "offset": 112,
           "size": 1,
           "type": "enum",
           "enum": "AuctionType",
@@ -10332,7 +10269,7 @@
           "name": "auctionSide",
           "fieldId": 121,
           "section": "body",
-          "offset": 109,
+          "offset": 113,
           "size": 1,
           "type": "enum",
           "enum": "BuySell",
@@ -10342,7 +10279,7 @@
           "name": "auctionSize",
           "fieldId": 124,
           "section": "body",
-          "offset": 110,
+          "offset": 114,
           "size": 4,
           "type": "i32",
           "description": "size available to trade"
@@ -10351,7 +10288,7 @@
           "name": "auctionPrice",
           "fieldId": 127,
           "section": "body",
-          "offset": 114,
+          "offset": 118,
           "size": 8,
           "type": "f64",
           "description": "auction price (can be positive or negative)"
@@ -10360,7 +10297,7 @@
           "name": "isAuctionPriceValid",
           "fieldId": 130,
           "section": "body",
-          "offset": 122,
+          "offset": 126,
           "size": 1,
           "type": "enum",
           "enum": "YesNo",
@@ -10370,7 +10307,7 @@
           "name": "auctionDuration",
           "fieldId": 133,
           "section": "body",
-          "offset": 123,
+          "offset": 127,
           "size": 4,
           "type": "i32",
           "description": "expected auction / imbalance action duration (ms)"
@@ -10379,7 +10316,7 @@
           "name": "auctionStartSize",
           "fieldId": 136,
           "section": "body",
-          "offset": 127,
+          "offset": 131,
           "size": 4,
           "type": "i32",
           "description": "initial (starting) auction size"
@@ -10388,7 +10325,7 @@
           "name": "auctionStartPrice",
           "fieldId": 139,
           "section": "body",
-          "offset": 131,
+          "offset": 135,
           "size": 8,
           "type": "f64",
           "description": "initial (starting) auction price"
@@ -10397,7 +10334,7 @@
           "name": "auctionStartTimestamp",
           "fieldId": 142,
           "section": "body",
-          "offset": 139,
+          "offset": 143,
           "size": 8,
           "type": "i64",
           "description": "auction start timestamp"
@@ -10406,7 +10343,7 @@
           "name": "minResponseSize",
           "fieldId": 145,
           "section": "body",
-          "offset": 147,
+          "offset": 151,
           "size": 4,
           "type": "i32",
           "description": "minimum size of the response order"
@@ -10415,7 +10352,7 @@
           "name": "limitType",
           "fieldId": 148,
           "section": "body",
-          "offset": 151,
+          "offset": 155,
           "size": 1,
           "type": "enum",
           "enum": "AuctionLimitType",
@@ -10425,7 +10362,7 @@
           "name": "firmType",
           "fieldId": 151,
           "section": "body",
-          "offset": 152,
+          "offset": 156,
           "size": 1,
           "type": "enum",
           "enum": "FirmType",
@@ -10435,7 +10372,7 @@
           "name": "memberMPID",
           "fieldId": 154,
           "section": "body",
-          "offset": 153,
+          "offset": 157,
           "size": 10,
           "type": "string",
           "length": 10,
@@ -10445,7 +10382,7 @@
           "name": "clientAccnt",
           "fieldId": 157,
           "section": "body",
-          "offset": 163,
+          "offset": 167,
           "size": 10,
           "type": "string",
           "length": 10,
@@ -10455,17 +10392,17 @@
           "name": "otherDetail",
           "fieldId": 160,
           "section": "body",
-          "offset": 173,
-          "size": 16,
+          "offset": 177,
+          "size": 32,
           "type": "string",
-          "length": 16,
+          "length": 32,
           "description": "additional auction detail (exchange specific)"
         },
         {
           "name": "matchedSize",
           "fieldId": 163,
           "section": "body",
-          "offset": 189,
+          "offset": 209,
           "size": 4,
           "type": "i32",
           "description": "size already matched (may still be available to trade at a better price)"
@@ -10474,7 +10411,7 @@
           "name": "numUpdates",
           "fieldId": 166,
           "section": "body",
-          "offset": 193,
+          "offset": 213,
           "size": 1,
           "type": "u8",
           "description": "number of auction updates received (not counting auction termination message)"
@@ -10483,7 +10420,7 @@
           "name": "numResponses",
           "fieldId": 169,
           "section": "body",
-          "offset": 194,
+          "offset": 214,
           "size": 1,
           "type": "u8",
           "description": "number of auction responses received, as reported by exchange (if available)"
@@ -10492,7 +10429,7 @@
           "name": "bestResponseSize",
           "fieldId": 172,
           "section": "body",
-          "offset": 195,
+          "offset": 215,
           "size": 4,
           "type": "i32",
           "description": "size of the best auction response received so far"
@@ -10501,7 +10438,7 @@
           "name": "bestResponsePrice",
           "fieldId": 175,
           "section": "body",
-          "offset": 199,
+          "offset": 219,
           "size": 8,
           "type": "f64",
           "description": "price of the best auction response received so far (can be positive or negative)"
@@ -10510,7 +10447,7 @@
           "name": "cumFillQuantity",
           "fieldId": 178,
           "section": "body",
-          "offset": 207,
+          "offset": 227,
           "size": 4,
           "type": "i32",
           "description": "total quantity filled in the auction so far, as reported by exchange (if available)"
@@ -10519,7 +10456,7 @@
           "name": "avgFillPrice",
           "fieldId": 181,
           "section": "body",
-          "offset": 211,
+          "offset": 231,
           "size": 8,
           "type": "f64",
           "description": "average price of auction fills so far, as reported by exchange (if available)"
@@ -10528,7 +10465,7 @@
           "name": "marketStatus",
           "fieldId": 184,
           "section": "body",
-          "offset": 219,
+          "offset": 239,
           "size": 1,
           "type": "enum",
           "enum": "MarketStatus",
@@ -10538,7 +10475,7 @@
           "name": "srcTimestamp",
           "fieldId": 187,
           "section": "body",
-          "offset": 220,
+          "offset": 240,
           "size": 8,
           "type": "i64",
           "semantics": "unixNanos",
@@ -10548,7 +10485,7 @@
           "name": "netTimestamp",
           "fieldId": 190,
           "section": "body",
-          "offset": 228,
+          "offset": 248,
           "size": 8,
           "type": "i64",
           "semantics": "unixNanos",
@@ -10558,7 +10495,7 @@
           "name": "dgwTimestamp",
           "fieldId": 193,
           "section": "body",
-          "offset": 236,
+          "offset": 256,
           "size": 8,
           "type": "i64",
           "description": "network timestamp mbus message send @ direct exchange gateway"
@@ -10567,7 +10504,7 @@
           "name": "timestamp",
           "fieldId": 196,
           "section": "body",
-          "offset": 244,
+          "offset": 264,
           "size": 8,
           "type": "i64",
           "semantics": "dotnetTicks",
@@ -10619,7 +10556,7 @@
           ]
         }
       ],
-      "layoutHash": "8d1fca423f4719ef"
+      "layoutHash": "0612c33eb031757e"
     },
     {
       "name": "SpreadBookQuote",
